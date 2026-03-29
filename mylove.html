@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sanuu 💕</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Tap screen */
+#startScreen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff6b81;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    z-index: 10;
+    cursor: pointer;
+}
+
+/* Card */
+.card {
+    display: none;
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 2s ease;
+}
+
+h1 {
+    color: #ff4b5c;
+}
+
+p {
+    color: #333;
+    line-height: 1.6;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.9);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-100vh);}
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">💌 Tap to open 💕</div>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="confetti"></canvas>
+
+<div class="card" id="card">
+    <h1>sanuu💕,</h1>
+    <p>
+        I love you more than I love myself so much more.<br><br>
+
+        When you don't talk to me, it becomes very hard for me; my heart starts beating so fast.<br><br>
+
+        When your message comes, a spark of happiness that I had lost long ago suddenly returns to my heart.<br><br>
+
+        I have become so deeply attached to you that there is no one else in my heart except you.<br><br>
+
+        Please don't leave me.
+    </p>
+</div>
+
+<script>
+// Tap to open
+document.getElementById("startScreen").onclick = function() {
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("card").style.display = "block";
+    document.getElementById("music").play();
+    createHearts();
+};
+
+// Confetti
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+for (let i = 0; i < 150; i++) {
+    pieces.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        color: "hsl(" + Math.random() * 360 + ",100%,70%)"
+    });
+}
+
+function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.r, p.r);
+        p.y += 2;
+        if (p.y > canvas.height) p.y = 0;
+    });
+}
+
+setInterval(drawConfetti, 30);
+
+// Floating hearts
+function createHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
